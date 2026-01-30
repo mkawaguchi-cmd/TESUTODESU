@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社ネクシオ | 人財の未来をデザインする</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        nexio: {
+                            light: '#3b82f6',
+                            DEFAULT: '#1d4ed8',
+                            dark: '#1e3a8a',
+                        },
+                        accent: '#f59e0b',
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #1d4ed8, #3b82f6, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .mesh-bg {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.05) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, rgba(245, 158, 11, 0.05) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.05) 0, transparent 50%);
+        }
+        .solution-card {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .solution-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.1);
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 3px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #1d4ed8;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -9px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-900 mesh-bg leading-normal">
+
+    <!-- Header -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto glass rounded-2xl px-8 py-3 flex justify-between items-center shadow-lg">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-nexio rounded-lg flex items-center justify-center text-white font-black italic shadow-blue-500/30 shadow-lg">N</div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black tracking-tighter text-slate-900">NEXIO</span>
+                    <span class="text-[9px] font-bold text-slate-500 tracking-[0.2em] uppercase">Mishima Head Office</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-bold">
+                <button onclick="scrollToSection('services')" class="hover:text-nexio transition-colors">Solutions</button>
+                <button onclick="scrollToSection('global')" class="hover:text-nexio transition-colors">Global</button>
+                <button onclick="scrollToSection('simulator')" class="hover:text-nexio transition-colors">Cost</button>
+                <div class="h-6 w-[1px] bg-slate-200"></div>
+                <div class="flex flex-col items-end">
+                    <span class="text-[10px] text-slate-400">Call Us</span>
+                    <span class="text-base font-black text-slate-800">055-976-0246</span>
+                </div>
+                <a href="https://www.nexio.jp/contact/" class="bg-nexio text-white px-6 py-2.5 rounded-xl hover:bg-nexio-dark transition-all shadow-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="relative pt-48 pb-32 px-6 overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-blue-50 to-transparent -z-10"></div>
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="animate-in slide-in-from-left duration-1000">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                    </span>
+                    Next Generation HR Solutions
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-black tracking-tight leading-[1.1] mb-8">
+                    その現場に、<br>
+                    <span class="text-gradient">最高の調和</span>を。
+                </h1>
+                <p class="text-lg text-slate-600 mb-12 max-w-lg leading-relaxed">
+                    製造業の課題は、もはや派遣だけでは解決できません。ネクシオは静岡・三島を拠点に、グローバルな人財力と高度な管理力で、貴社の生産ラインをアップデートします。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="scrollToSection('services')" class="bg-slate-900 text-white px-10 py-4 rounded-2xl font-bold hover:bg-slate-800 transition-all shadow-xl">サービスを探す</button>
+                    <button onclick="scrollToSection('simulator')" class="bg-white border border-slate-200 px-10 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all shadow-sm">コストを比較</button>
+                </div>
+            </div>
+            
+            <div class="relative animate-float">
+                <div class="relative z-10 glass rounded-[2.5rem] p-4 shadow-2xl overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent"></div>
+                    <div class="relative grid grid-cols-2 gap-4 p-4">
+                        <div class="bg-white p-8 rounded-3xl shadow-sm text-center">
+                            <span class="text-4xl block mb-2">🤝</span>
+                            <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Reliability</span>
+                            <div class="text-2xl font-black mt-1">信頼</div>
+                        </div>
+                        <div class="bg-slate-900 p-8 rounded-3xl shadow-sm text-center text-white">
+                            <span class="text-4xl block mb-2">⚡</span>
+                            <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Speed</span>
+                            <div class="text-2xl font-black mt-1">即戦力</div>
+                        </div>
+                        <div class="bg-blue-600 p-8 rounded-3xl shadow-sm text-center text-white col-span-2">
+                            <span class="text-4xl block mb-2">🌍</span>
+                            <span class="text-xs font-black text-blue-200 uppercase tracking-widest">Global Reach</span>
+                            <div class="text-2xl font-black mt-1">世界と繋がる</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Background decor -->
+                <div class="absolute -top-12 -right-12 w-64 h-64 bg-blue-400/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-12 -left-12 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-32 px-6 scroll-mt-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-8 mb-20">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl font-black tracking-tight mb-6">ニーズに合わせた<br>最適なソリューション</h2>
+                    <p class="text-slate-500">一つの窓口で、製造現場のあらゆるフェーズをフルカバー。ネクシオだからできる、柔軟なプランニングをご提案します。</p>
+                </div>
+                <div class="text-right">
+                    <div class="text-6xl font-black text-slate-100">01</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="solution-card bg-white p-10 rounded-[2rem] shadow-sm border border-slate-100 group">
+                    <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">人財派遣</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">変動する生産計画に合わせ、短期・長期を問わず最適なマッチングを。管理コストも大幅に削減します。</p>
+                    <div class="h-[1px] bg-slate-100 mb-6"></div>
+                    <span class="text-xs font-black text-blue-600 uppercase tracking-tighter">Flexible Workforce</span>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="solution-card bg-white p-10 rounded-[2rem] shadow-sm border border-slate-100 group">
+                    <div class="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600 mb-8 group-hover:bg-amber-500 group-hover:text-white transition-all">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">有料職業紹介</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">貴社のコアメンバーとなる正社員採用を。成果報酬型でリスクを抑えた採用活動を実現します。</p>
+                    <div class="h-[1px] bg-slate-100 mb-6"></div>
+                    <span class="text-xs font-black text-amber-600 uppercase tracking-tighter">Direct Recruiting</span>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="solution-card bg-slate-900 p-10 rounded-[2rem] shadow-xl border border-slate-800 group">
+                    <div class="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center text-white mb-8 group-hover:scale-110 transition-all">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">外国人材支援</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-8">特定技能・技能実習など、グローバルな戦力を。登録支援機関として、生活面まで手厚くサポート。</p>
+                    <div class="h-[1px] bg-slate-800 mb-6"></div>
+                    <span class="text-xs font-black text-blue-400 uppercase tracking-tighter">Global Partners</span>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="solution-card bg-white p-10 rounded-[2rem] shadow-sm border border-slate-100 group">
+                    <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-600 mb-8 group-hover:bg-slate-900 group-hover:text-white transition-all">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">業務請負</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">工程単位のマネジメントを完全アウトソース。生産性の最大化と管理負担の軽減を同時に実現。</p>
+                    <div class="h-[1px] bg-slate-100 mb-6"></div>
+                    <span class="text-xs font-black text-slate-500 uppercase tracking-tighter">Full Outsourcing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Section -->
+    <section id="global" class="py-32 bg-slate-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-24 items-center">
+                <div>
+                    <h2 class="text-4xl lg:text-5xl font-black mb-10 leading-tight">
+                        三島から、<br>
+                        <span class="text-blue-500">世界の力</span>を現場へ。
+                    </h2>
+                    <p class="text-slate-400 text-lg mb-12 leading-relaxed">
+                        国内の生産年齢人口が減少する中、意欲ある外国人材の活用は持続可能な経営の鍵です。ネクシオは、アジア各国のネットワークを通じて、貴社の現場を支える最適な人財を繋ぎます。
+                    </p>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <div class="text-3xl font-black text-white mb-2 italic font-mono">200<span class="text-blue-500 text-sm ml-1">+</span></div>
+                            <div class="text-xs font-bold text-slate-500 uppercase tracking-widest">Active Members</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-black text-white mb-2 italic font-mono">4<span class="text-blue-500 text-sm ml-1">Countries</span></div>
+                            <div class="text-xs font-bold text-slate-500 uppercase tracking-widest">Asian Networks</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="glass border-white/5 bg-white/5 rounded-[3rem] p-12">
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-6 group">
+                                <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center font-bold">1</div>
+                                <div>
+                                    <div class="font-bold text-lg mb-1">特定技能（登録支援機関）</div>
+                                    <div class="text-sm text-slate-400">即戦力として長期的に活躍できる高度人財</div>
+                                </div>
+                            </div>
+                            <div class="w-full h-[1px] bg-white/5"></div>
+                            <div class="flex items-center gap-6">
+                                <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center font-bold">2</div>
+                                <div>
+                                    <div class="font-bold text-lg mb-1">技能実習生の適正管理</div>
+                                    <div class="text-sm text-slate-400">教育から生活面までトータルな伴走支援</div>
+                                </div>
+                            </div>
+                            <div class="w-full h-[1px] bg-white/5"></div>
+                            <div class="flex items-center gap-6">
+                                <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center font-bold">3</div>
+                                <div>
+                                    <div class="font-bold text-lg mb-1">多言語対応・メンタルケア</div>
+                                    <div class="text-sm text-slate-400">現場のトラブルを未然に防ぐ密なサポート</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Simulator -->
+    <section id="simulator" class="py-32 px-6 bg-white scroll-mt-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-slate-50 rounded-[4rem] p-12 lg:p-20 overflow-hidden relative">
+                <div class="absolute top-0 right-0 p-12 text-9xl font-black text-slate-100 leading-none">02</div>
+                
+                <div class="relative z-10 grid lg:grid-cols-2 gap-20 items-center">
+                    <div>
+                        <h2 class="text-4xl font-black mb-10">コストの最適化を、<br>見える化する。</h2>
+                        <p class="text-slate-500 mb-12">
+                            直接雇用とネクシオ活用、どちらが賢い選択か。社会保険料や採用広告費、管理工数を含めた「真のコスト」をシミュレートしてください。
+                        </p>
+                        
+                        <div class="space-y-10">
+                            <div>
+                                <div class="flex justify-between mb-4">
+                                    <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Base Hourly Wage</span>
+                                    <span id="val-wage" class="text-2xl font-black text-nexio">1,500円</span>
+                                </div>
+                                <input type="range" id="input-wage" min="1000" max="3000" step="100" value="1500" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-4">
+                                    <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">Headcount</span>
+                                    <span id="val-count" class="text-2xl font-black text-nexio">5名</span>
+                                </div>
+                                <input type="range" id="input-count" min="1" max="50" step="1" value="5" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-10 rounded-[3rem] shadow-xl border border-slate-100">
+                        <div class="h-64 mb-8">
+                            <canvas id="costComparisonChart"></canvas>
+                        </div>
+                        <div class="text-center pt-8 border-t border-slate-50">
+                            <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">Estimated Annual Savings</p>
+                            <div id="savings-amount" class="text-5xl font-black text-slate-900 tracking-tighter">¥2,400,000</div>
+                            <p class="text-xs text-blue-500 mt-4 font-bold italic">※独自の算出ロジックに基づく推定値です</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-32 pb-16 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-3 gap-20 mb-24">
+                <div class="lg:col-span-2">
+                    <h2 class="text-6xl font-black italic tracking-tighter mb-10 text-white/10">NEXIO</h2>
+                    <div class="text-3xl font-black mb-8 leading-tight">
+                        静岡のモノづくりを、<br>
+                        新しい次元へ。
+                    </div>
+                    <div class="flex flex-wrap gap-6">
+                        <a href="https://www.nexio.jp/contact/" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-2xl font-black transition-all shadow-xl shadow-blue-500/20">無料コンサルティング予約</a>
+                        <div class="flex items-center gap-4 bg-white/5 px-8 py-5 rounded-2xl border border-white/10">
+                            <span class="text-3xl">📞</span>
+                            <div>
+                                <div class="text-[10px] text-slate-500 font-black uppercase tracking-widest">Support Line</div>
+                                <div class="text-xl font-black font-mono">055-976-0246</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-12">
+                    <div>
+                        <h4 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-6">Mishima Office</h4>
+                        <p class="text-lg font-bold mb-2">〒411-0035<br>静岡県三島市大宮町3-2-3</p>
+                        <p class="text-slate-400 text-sm">三島大社近く。地域の活力を支える拠点として。</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all cursor-pointer">In</div>
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all cursor-pointer">X</div>
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all cursor-pointer">Fb</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-16 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <span class="text-sm font-black tracking-tighter">© 2026 NEXIO Co., Ltd.</span>
+                    <nav class="flex gap-6 text-xs font-bold text-slate-500">
+                        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                        <a href="#" class="hover:text-white transition-colors">Company Profile</a>
+                    </nav>
+                </div>
+                <div class="text-xs font-bold text-slate-500 flex items-center gap-2">
+                    Made with <span class="text-red-500">♥</span> in Shizuoka
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scroll
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                const offset = 100;
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = el.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Simulator Logic
+        const inputs = {
+            wage: document.getElementById('input-wage'),
+            count: document.getElementById('input-count')
+        };
+        const displays = {
+            wage: document.getElementById('val-wage'),
+            count: document.getElementById('val-count'),
+            savings: document.getElementById('savings-amount')
+        };
+
+        let costChart = null;
+
+        function initCharts() {
+            const ctx = document.getElementById('costComparisonChart').getContext('2d');
+            costChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['自社採用', 'ネクシオ活用'],
+                    datasets: [
+                        {
+                            label: '直接給与',
+                            data: [0, 0],
+                            backgroundColor: '#0f172a',
+                            borderRadius: 12,
+                            barThickness: 40
+                        },
+                        {
+                            label: '付帯コスト',
+                            data: [0, 0],
+                            backgroundColor: '#3b82f6',
+                            borderRadius: 12,
+                            barThickness: 40
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true, grid: { display: false }, ticks: { font: { weight: 'bold' } } },
+                        y: { stacked: true, beginAtZero: true, display: false }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { weight: 'bold', size: 10 }, usePointStyle: true, padding: 20 } }
+                    }
+                }
+            });
+            updateSimulation();
+        }
+
+        function updateSimulation() {
+            const wage = parseInt(inputs.wage.value);
+            const count = parseInt(inputs.count.value);
+            
+            displays.wage.textContent = `${wage.toLocaleString()}円`;
+            displays.count.textContent = `${count}名`;
+
+            const yearlyHours = 8 * 20 * 12;
+            const directLabor = (wage * yearlyHours * count);
+            const directRecruit = 450000 * count; // 採用広告費・教育費等
+            const directSocial = directLabor * 0.16; // 社会保険料等
+            const totalDirect = directLabor + directRecruit + directSocial;
+
+            // ネクシオ派遣（時給の約1.34倍がチャージ料と仮定）
+            const nexioLabor = (wage * 1.34 * yearlyHours * count);
+            const totalNexio = nexioLabor;
+
+            const savings = totalDirect - totalNexio;
+
+            costChart.data.datasets[0].data = [directLabor, nexioLabor];
+            costChart.data.datasets[1].data = [directRecruit + directSocial, 0];
+            costChart.update();
+
+            displays.savings.textContent = `¥${Math.max(0, Math.round(savings)).toLocaleString()}`;
+        }
+
+        inputs.wage.addEventListener('input', updateSimulation);
+        inputs.count.addEventListener('input', updateSimulation);
+
+        window.onload = initCharts;
+    </script>
+</body>
+</html>
